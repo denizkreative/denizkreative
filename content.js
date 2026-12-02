@@ -13,8 +13,8 @@ window.SITE = {
   instagram: "denizkreative",         // your Instagram username, without @
   whatsapp: "+39 339 677 5515",                       // your WhatsApp number with country code, e.g. "+39 333 123 4567" — leave "" to hide
   basedIn: "Based in Bologna",
-  hero: "editorial/03.jpg",
-  heroCaption: "Editorial — Photography by Deniz",   // small credit on the home photo — leave "" to hide
+  hero: "decor/hero.jpg",
+  heroCaption: "",   // small credit on the home photo — leave "" to hide
   // Who is in the photos: their name appears on the photo (and on the home photo). Add a line for each new person.
   credits: [
     { name: "Andrea & Cat", role: "Couple session", roleIT: "Servizio di coppia",
@@ -32,7 +32,7 @@ window.SITE = {
     { name: "Tano", role: "Music artist", roleIT: "Artista musicale",
       photos: ["editorial/16.jpg", "editorial/17.jpg"] }
   ],
-  aboutPhoto: "",                                // your photo on the About page, e.g. "about.jpg" (put the file next to index.html) — leave "" to hide
+  aboutPhoto: "decor/about.jpg",                                // your photo on the About page, e.g. "about.jpg" (put the file next to index.html) — leave "" to hide
   // About page: little pictures that appear when the mouse is on these words (computers only)
   aboutHovers: [
     { words: ["I’m Deniz", "I'm Deniz", "sono Deniz"], image: "decor/deniz.jpg" }
@@ -96,6 +96,7 @@ window.SITE = {
   // Italian version of the texts above. Shown when a visitor picks "IT".
   // Anything left empty "" shows the English text instead.
   italian: {
+    heroCaption: "",
     basedIn: "Con base a Bologna",
     footerNote: "Con base a Bologna, disponibile in tutta Europa",
     tagline: "Sono Deniz, fotografa e videomaker a Bologna. Racconto coppie, elopement, editoriali e videoclip.\nIn pellicola e in digitale.",
