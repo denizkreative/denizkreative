@@ -204,15 +204,13 @@ forms.forEach(f => f.addEventListener("submit", async e => {
   if(bad){ bad.focus(); bad.style.borderColor = "#c8202c"; return; }
   const data = Object.fromEntries(new FormData(f)); data._template = "table"; data._captcha = "false";
   if(data.Email) data._replyto = data.Email;
-  const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Invio…";
+  f.classList.remove("on"); done.classList.add("on"); done.scrollIntoView({ behavior: "smooth", block: "center" });
   try{
-    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-    if(!r.ok) throw 0;
-    f.classList.remove("on"); done.classList.add("on"); done.scrollIntoView({ behavior: "smooth", block: "center" });
+    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || j.success === false || j.success === "false") throw 0;
   }catch(_){
-    const pf = document.createElement("form"); pf.method = "POST"; pf.action = "https://formsubmit.co/" + encodeURIComponent(TO);
-    Object.entries({ ...data, _next: location.origin + "/buono/?ok=1" }).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; pf.appendChild(i); });
-    document.body.appendChild(pf); pf.submit();
+    done.innerHTML = '<p>Ops, il messaggio non è partito.</p><p style="margin-top:14px"><a class="btn wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent("Ciao Deniz! " + Object.entries(data).filter(([k, v]) => !k.startsWith("_") && v).map(([k, v]) => k + ": " + v).join(", ")) + '" target="_blank" rel="noopener">Scrivimi su WhatsApp</a></p>';
   }
 }));
 if(new URLSearchParams(location.search).get("ok")){ forms.forEach(f => f.classList.remove("on")); done.classList.add("on"); }
