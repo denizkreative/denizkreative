@@ -152,7 +152,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#e0301e
     <label><span class="mono">Nome di chi lo riceve</span><input name="Destinatario"></label>
     <label><span class="mono">Come vuoi riceverlo?</span><select name="Formato"><option>Stampato</option><option>PDF via WhatsApp/email</option></select></label>
     <label class="full"><span class="mono">Messaggio (facoltativo)</span><textarea name="Messaggio" placeholder="Una dedica, una data, un'idea…"></textarea></label>
-    <div class="full actions"><button class="btn" type="submit">Invia su WhatsApp →</button></div>
+    <div class="full actions"><button class="btn" type="submit">Invia richiesta →</button></div>
     <p class="full note">Ti rispondo io personalmente entro 24 ore. Il pagamento si fa dopo, con carta, contanti o bonifico: nessun pagamento sul sito.</p>
   </form>
 
@@ -171,7 +171,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#e0301e
       </div>
     </div>
     <label class="full"><span class="mono">Messaggio (facoltativo)</span><textarea name="Messaggio" placeholder="Un luogo, un'idea, una domanda…"></textarea></label>
-    <div class="full actions"><button class="btn" type="submit">Prenota su WhatsApp →</button></div>
+    <div class="full actions"><button class="btn" type="submit">Prenota →</button></div>
     <p class="full note">Ti scrivo io per confermare data e luogo.</p>
   </form>
 
@@ -204,14 +204,14 @@ forms.forEach(f => f.addEventListener("submit", async e => {
   if(bad){ bad.focus(); bad.style.borderColor = "#c8202c"; return; }
   const data = Object.fromEntries(new FormData(f)); data._template = "table"; data._captcha = "false";
   if(data.Email) data._replyto = data.Email;
-  const lines = Object.entries(data).filter(([k, v]) => !k.startsWith("_") && String(v).trim()).map(([k, v]) => k + ": " + v);
-  const intro = f.id === "ricevuto" ? "Ciao Deniz! Ho ricevuto un buono regalo e vorrei prenotare." : "Ciao Deniz! Vorrei regalare un buono per un servizio fotografico.";
-  const url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(intro + "\n\n" + lines.join("\n"));
-  f.classList.remove("on"); done.classList.add("on");
-  done.innerHTML = '<p class="serif" style="font-size:34px;margin:0">Grazie!</p><p>Ti si apre WhatsApp con il messaggio già scritto: premi invia e ti rispondo io.</p><p style="margin-top:16px"><a class="btn wa" href="' + url + '" target="_blank" rel="noopener">Apri WhatsApp</a></p>';
-  done.scrollIntoView({ behavior: "smooth", block: "center" });
-  try{ fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) }).catch(() => {}); }catch(_){}
-  location.href = url;
+  f.classList.remove("on"); done.classList.add("on"); done.scrollIntoView({ behavior: "smooth", block: "center" });
+  try{
+    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), { method: "POST", keepalive: true, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || j.success === false || j.success === "false") throw 0;
+  }catch(_){
+    done.innerHTML = '<p>Ops, il messaggio non è partito. Riprova tra poco oppure scrivimi a <b>' + TO + '</b>.</p>';
+  }
 }));
 if(new URLSearchParams(location.search).get("ok")){ forms.forEach(f => f.classList.remove("on")); done.classList.add("on"); }
 }
