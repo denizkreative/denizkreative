@@ -35,9 +35,7 @@ window.SITE = {
   aboutPhoto: "decor/about.jpg",                                // your photo on the About page, e.g. "about.jpg" (put the file next to index.html) — leave "" to hide
   aboutPhotoWide: "decor/hero.jpg",                      // wide photo for the About page on computers — leave "" to use aboutPhoto
   // About page: little pictures that appear when the mouse is on these words (computers only)
-  aboutHovers: [
-    { words: ["My name is Deniz", "Mi chiamo Deniz", "I’m Deniz", "I'm Deniz", "sono Deniz"], image: "decor/deniz.jpg" }
-  ],
+  aboutHovers: [],                              // pop-up pictures on words, e.g. [{ words: ["My name is Deniz"], image: "decor/deniz.jpg" }] — empty = none
   mouseEffect: "focus",                          // mouse effect on Couples, Editorial and Music Videos: "focus", "ring", "glitter", "embers", "confetti", "red" or "none"
   mouseEffectCouples: "engagement",              // mouse effect on Couples only (same choices, plus "engagement" = the ring)
   menuStyle: "classic",                          // menu look: "classic", "split", "sheet", "index" or "pill"
