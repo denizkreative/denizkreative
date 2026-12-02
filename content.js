@@ -1,21 +1,14 @@
-/* =====================================================================
-   DENIZKREATIVE — WEBSITE TEXT
-   Change any text between the "quotes", then click "Commit changes".
-   Keep the quotes and the comma at the end of each line.
-   Use \n inside a text to start a new line.
-   English texts are at the top. Italian texts are in the "italian" section below.
-   ===================================================================== */
+
 
 window.SITE = {
 
-  // Contact
-  email: "denizkreative@gmail.com",                          // e.g. "hello@denizkreative.com" — leave "" to show Instagram instead
-  instagram: "denizkreative",         // your Instagram username, without @
-  whatsapp: "+39 339 677 5515",                       // your WhatsApp number with country code, e.g. "+39 333 123 4567" — leave "" to hide
+  email: "denizkreative@gmail.com",
+  instagram: "denizkreative",
+  whatsapp: "+39 339 677 5515",
   basedIn: "Based in Bologna",
   hero: "decor/hero.jpg",
-  heroCaption: "",   // small credit on the home photo — leave "" to hide
-  // Who is in the photos: their name appears on the photo (and on the home photo). Add a line for each new person.
+  heroCaption: "",
+
   credits: [
     { name: "Andrea & Cat", role: "Couple session", roleIT: "Servizio di coppia",
       photos: ["couples/04-cover.jpg", "couples/01.jpg", "couples/02.jpg", "couples/03.jpg", "couples/05.jpg", "couples/06.jpg", "couples/07.jpg", "couples/12.jpg", "couples/13.jpg", "couples/14.jpg", "couples/18.jpg"] },
@@ -32,34 +25,31 @@ window.SITE = {
     { name: "Tano", role: "Music artist", roleIT: "Artista musicale",
       photos: ["editorial/16.jpg", "editorial/17.jpg"] }
   ],
-  aboutPhoto: "decor/about.jpg",                                // your photo on the About page, e.g. "about.jpg" (put the file next to index.html) — leave "" to hide
-  aboutPhotoWide: "decor/hero.jpg",                      // wide photo for the About page on computers — leave "" to use aboutPhoto
-  // About page: little pictures that appear when the mouse is on these words (computers only)
-  aboutHovers: [],                              // pop-up pictures on words, e.g. [{ words: ["My name is Deniz"], image: "decor/deniz.jpg" }] — empty = none
-  mouseEffect: "focus",                          // mouse effect on Couples, Editorial and Music Videos: "focus", "ring", "glitter", "embers", "confetti", "red" or "none"
-  mouseEffectCouples: "engagement",              // mouse effect on Couples only (same choices, plus "engagement" = the ring)
-  menuStyle: "classic",                          // menu look: "classic", "split", "sheet", "index" or "pill"
-  headerStyle: "tags",                        // top bar look on computers: "classic", "outline", "tags", "rule", "dots", "type" or "stack"
-  homeCard: "none",                              // look of the photos on the right of the home page: "tint", "bw", "blur", "vintage", "negative", "frame", "spotlight", "blinds", "halftone", "leak", "dim" or "none"
-  homeTint: "blush",                             // soft colour over the photos on the right of the home page: "blush", "rose", "powder", "grey", "warm grey", "mauve" or "none"
+  aboutPhoto: "decor/about.jpg",
+  aboutPhotoWide: "decor/hero.jpg",
+
+  aboutHovers: [],
+  mouseEffect: "focus",
+  mouseEffectCouples: "engagement",
+  menuStyle: "classic",
+  headerStyle: "tags",
+  homeCard: "none",
+  homeTint: "blush",
   footerNote: "Based in Bologna, available in Europe",
 
-  // Homepage text (bottom of the first page)
   tagline: "Photographer and videomaker based in Bologna. Specialized in couples, elopements, editorial and music videos.\nFilm and digital.",
 
-  // About page
   about: "Hi! My name is Deniz, and I’m the photographer behind DenizKreative.\nI’m based in Bologna, Italy, but I can travel wherever you are! I shoot couples, and I also work with families and individuals for portraits.\nI specialize in digital, for a more cinematic and nostalgic style, and I also shoot film for a more timeless and traditional look.",
-  // Text shown on each portfolio page
+
   categories: {
     "couples":      "Very fun, romantic, cinematic photoshoot through charming streets, bookstores, cozy coffee shops or wherever you choose. With an authentic, editorial style, I’ll capture natural moments.",
     "editorial":    "Fashion, Music and portrait stories For brands and designers.",
     "music-videos": "Music videos and visual content for artists: concept, direction, shooting and edit. Press play to watch them right here."
   },
 
-  // Services page
   servicesIntro: "Photography and film for couples, brands and artists. I'm based in Bologna and available across Italy and abroad. Tell me what you have in mind.",
   servicesCta: "Ideas, questions, write me and I will reply within same day.",
-  // photo: "folder/file.jpg" picks the picture that appears when you hover a service (optional)
+
   services: [
     { title: "Couples",      kind: "Photo",            text: "Couple sessions! Engagements, anniversaries or just because :) Fun, guided and romantic.", details: "Bologna & Emilia-Romagna" },
     { title: "Elopements",   kind: "Photo & Film",     text: "Intimate weddings and elopements. I will help you with locations in Italy.", details: "Half or full day · Italy & abroad", photo: "couples/18.jpg" },
@@ -67,9 +57,6 @@ window.SITE = {
     { title: "Music Videos", kind: "Direction & Film", text: "Music videos and visuals for artists. Concept, direction, filming, edit and colour.", details: "Concept · Filming · Edit & colour" }
   ],
 
-  // Client reviews (shown on Couples & Elopements and Services). Leave text "" to hide.
-  // text = English, textIT = Italian, name = who wrote it.
-  // Link under the reviews ("" to hide)
   reviewsLink: "",
 
   reviews: [
@@ -91,9 +78,6 @@ window.SITE = {
     }
   ],
 
-  // ===================== ITALIANO =====================
-  // Italian version of the texts above. Shown when a visitor picks "IT".
-  // Anything left empty "" shows the English text instead.
   italian: {
     heroCaption: "",
     basedIn: "Con base a Bologna",
@@ -115,9 +99,6 @@ window.SITE = {
     ]
   },
 
-  // Music videos: the title shown is the file name (e.g. "01 PRISMA - LIVIDI.mp4" shows "PRISMA - LIVIDI").
-  // To add a YouTube / Vimeo link to a clip, write its exact file name and the link:
-  // Titles shown on the clips (instead of the file name):
   musicVideoTitles: {
     "02 Artist - Song.mp4": "Showreel",
     "03 Backstage Baby.mp4": "PEPE - Baby Backstage",
@@ -125,9 +106,7 @@ window.SITE = {
   },
 musicVideoLinks: {},
 
-  // Music videos page, in this order. A YouTube link plays on the site; "clip" is a file from the photos/music-videos folder.
-  // To add one: copy a line, paste the YouTube link and write the title.
-  musicVideoFeatured: "02 Artist - Song.mp4",  // big video at the top of the page (a clip file name or a YouTube link) — "" for none
+  musicVideoFeatured: "02 Artist - Song.mp4",
   youtubeVideos: [
     { clip: "02 Artist - Song.mp4",      title: "Showreel" },
     { clip: "03 Backstage Baby.mp4",     title: "PEPE - Baby Backstage" },
@@ -140,9 +119,7 @@ musicVideoLinks: {},
     { url: "https://www.youtube.com/watch?v=y9jDuDGU0Q0", title: "Mimmo Ribelle — Fidanzati per un giorno" },
     { url: "https://www.youtube.com/watch?v=aU16lkZieKg", title: "Popper — Libertà" }
   ],
-  showClips: true,                               // also show clips from the photos/music-videos folder that are not in the list above, at the end (false = hide them)
+  showClips: true,
 
-  // Only needed if you connect your own domain (e.g. denizkreative.com):
-  // your GitHub username and the repository name.
   github: { owner: "denizkreative", repo: "denizkreative" }
 };

@@ -1,4 +1,4 @@
-/* Backup photo list, used only when the site can't read the photos/ folders from GitHub. You don't need to edit this. */
+
 window.PHOTOS = [
 {
 "cat": "couples",
