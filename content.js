@@ -33,9 +33,10 @@ window.SITE = {
       photos: ["editorial/16.jpg", "editorial/17.jpg"] }
   ],
   aboutPhoto: "decor/about.jpg",                                // your photo on the About page, e.g. "about.jpg" (put the file next to index.html) — leave "" to hide
+  aboutPhotoWide: "decor/hero.jpg",                      // wide photo for the About page on computers — leave "" to use aboutPhoto
   // About page: little pictures that appear when the mouse is on these words (computers only)
   aboutHovers: [
-    { words: ["I’m Deniz", "I'm Deniz", "sono Deniz"], image: "decor/deniz.jpg" }
+    { words: ["My name is Deniz", "Mi chiamo Deniz", "I’m Deniz", "I'm Deniz", "sono Deniz"], image: "decor/deniz.jpg" }
   ],
   mouseEffect: "focus",                          // mouse effect on Couples, Editorial and Music Videos: "focus", "ring", "glitter", "embers", "confetti", "red" or "none"
   mouseEffectCouples: "engagement",              // mouse effect on Couples only (same choices, plus "engagement" = the ring)
@@ -49,7 +50,7 @@ window.SITE = {
   tagline: "Photographer and videomaker based in Bologna. Specialized in couples, elopements, editorial and music videos.\nFilm and digital.",
 
   // About page
-  about: "Hi, I’m Deniz, a photographer and videomaker based in Bologna, Italy.\nI’ve always been drawn to observing people and the little details that often go unnoticed. I work with couples, brands and artists, creating photos and videos that feel natural, personal and a little different.\nI shoot film and digital, playing with light, colour and movement. For me, it’s not just about a beautiful picture, but about capturing something with a feeling behind it.",
+  about: "Hi! My name is Deniz, and I’m the photographer behind DenizKreative.\nI’m based in Bologna, Italy, but I can travel wherever you are! I shoot couples, and I also work with families and individuals for portraits.\nI specialize in digital, for a more cinematic and nostalgic style, and I also shoot film for a more timeless and traditional look.",
   // Text shown on each portfolio page
   categories: {
     "couples":      "Very fun, romantic, cinematic photoshoot through charming streets, bookstores, cozy coffee shops or wherever you choose. With an authentic, editorial style, I’ll capture natural moments.",
@@ -100,7 +101,7 @@ window.SITE = {
     basedIn: "Con base a Bologna",
     footerNote: "Con base a Bologna, disponibile in tutta Europa",
     tagline: "Sono Deniz, fotografa e videomaker a Bologna. Racconto coppie, elopement, editoriali e videoclip.\nIn pellicola e in digitale.",
-    about: "Ciao, sono Deniz! Sono fotografa e videomaker.\nMi ha sempre affascinato osservare le persone e i piccoli dettagli che spesso passano inosservati. Lavoro con coppie, brand e artisti, creando foto e video.\nScatto in pellicola e in digitale. Per me non si tratta solo di una bella foto, ma di catturare qualcosa che abbia un’emozione dietro.",
+    about: "Ciao! Mi chiamo Deniz e sono la fotografa dietro DenizKreative.\nVivo a Bologna, ma posso raggiungerti ovunque tu sia! Fotografo coppie, e lavoro anche con famiglie e singole persone per ritratti.\nMi specializzo nel digitale, per uno stile più cinematografico e nostalgico, e scatto anche in pellicola per un look più classico e senza tempo.",
     categories: {
       "couples":      "Uno shooting divertente, romantico e cinematografico tra stradine affascinanti, librerie, caffè accoglienti o dove preferite voi. Con uno stile autentico ed editoriale, catturerò momenti naturali.",
       "editorial":    "Storie di moda, musica e ritratto per brand e designer.",
