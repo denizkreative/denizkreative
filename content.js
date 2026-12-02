@@ -53,7 +53,7 @@ window.SITE = {
   categories: {
     "couples":      "Very fun, romantic, cinematic photoshoot through charming streets, bookstores, cozy coffee shops or wherever you choose. With an authentic, editorial style, I’ll capture natural moments.",
     "editorial":    "Fashion, Music and portrait stories For brands and designers.",
-    "music-videos": "Music videos and visual content for artists: concept, direction, shooting and edit. Here you can see short cuts of my work; the full videos are 3–4 minutes long. Ask me to see them."
+    "music-videos": "Music videos and visual content for artists: concept, direction, shooting and edit. Press play to watch them right here."
   },
 
   // Services page
@@ -103,7 +103,7 @@ window.SITE = {
     categories: {
       "couples":      "Uno shooting divertente, romantico e cinematografico tra stradine affascinanti, librerie, caffè accoglienti o dove preferite voi. Con uno stile autentico ed editoriale, catturerò momenti naturali.",
       "editorial":    "Storie di moda, musica e ritratto per brand e designer.",
-      "music-videos": "Videoclip e contenuti visivi per artisti: idea, regia, riprese e montaggio. Qui trovi brevi estratti dei miei lavori; i video completi durano 3–4 minuti. Chiedimi di vederli."
+      "music-videos": "Videoclip e contenuti visivi per artisti: idea, regia, riprese e montaggio. Premi play per guardarli qui."
     },
     servicesIntro: "Fotografia e video per coppie, brand e artisti. Ho base a Bologna e sono disponibile in tutta Italia e all’estero. Raccontami cosa hai in mente.",
     servicesCta: "Idee, domande: scrivimi e ti rispondo in giornata.",
@@ -120,12 +120,27 @@ window.SITE = {
   // Titles shown on the clips (instead of the file name):
   musicVideoTitles: {
     "02 Artist - Song.mp4": "Showreel",
-    "03 Backstage Baby.mp4": "PEPE - Baby Backstage"
+    "03 Backstage Baby.mp4": "PEPE - Baby Backstage",
+    "04 Imago.mp4": "Imago"
   },
-  musicVideoLinks: {
-    // "01 PRISMA - LIVIDI.mp4": "https://www.youtube.com/watch?v=...",
-    "03 Backstage Baby.mp4": "https://www.youtube.com/watch?v=9Tb1LolzUlw"
-  },
+musicVideoLinks: {},
+
+  // Music videos page, in this order. A YouTube link plays on the site; "clip" is a file from the photos/music-videos folder.
+  // To add one: copy a line, paste the YouTube link and write the title.
+  musicVideoFeatured: "02 Artist - Song.mp4",  // big video at the top of the page (a clip file name or a YouTube link) — "" for none
+  youtubeVideos: [
+    { clip: "02 Artist - Song.mp4",      title: "Showreel" },
+    { clip: "03 Backstage Baby.mp4",     title: "PEPE - Baby Backstage" },
+    { clip: "01 PRISMA - LIVIDI.mp4",    title: "PRISMA - LIVIDI" },
+    { clip: "04 Imago.mp4",              title: "Imago" },
+    { url: "https://www.youtube.com/watch?v=9Tb1LolzUlw", title: "J0y — DYLM?" },
+    { url: "https://www.youtube.com/watch?v=9mdN0pM2nkE", title: "Scorpion K — La vita di chi sogna" },
+    { url: "https://www.youtube.com/watch?v=iB41uI25S6s", title: "Mimmo Ribelle — King of the Open Mic" },
+    { url: "https://www.youtube.com/watch?v=jhGq2m5vEg8", title: "Mimmo Ribelle — Biglietto da visita" },
+    { url: "https://www.youtube.com/watch?v=y9jDuDGU0Q0", title: "Mimmo Ribelle — Fidanzati per un giorno" },
+    { url: "https://www.youtube.com/watch?v=aU16lkZieKg", title: "Popper — Libertà" }
+  ],
+  showClips: true,                               // also show clips from the photos/music-videos folder that are not in the list above, at the end (false = hide them)
 
   // Only needed if you connect your own domain (e.g. denizkreative.com):
   // your GitHub username and the repository name.

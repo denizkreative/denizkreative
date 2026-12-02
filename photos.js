@@ -183,5 +183,9 @@ window.PHOTOS = [
 {
 "cat": "couples",
 "name": "26.jpg"
+},
+{
+"cat": "music-videos",
+"name": "04 Imago.mp4"
 }
 ];

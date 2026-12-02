@@ -1094,8 +1094,8 @@ function altOf(item){
   const what = c ? c.title : (LANG === "it" ? "Fotografia" : "Photography");
   return `${what} – DenizKreative, ${LANG === "it" ? "fotografa e videomaker a Bologna" : "photographer and videomaker in Bologna"}`;
 }
-/* light copy for phones: photos/couples/05.jpg -> photos/couples/m_05.jpg (same folder, name starts with m_) */
-const lightSrc = u => u.replace(/\/([^/]+)$/, "/m_$1");
+/* light copy for phones: photos/couples/05.jpg -> m/photos/couples/05.jpg */
+const lightSrc = u => "m/" + u;
 function media(item, cls = "", extra = ""){
   if(item.kind === "video")
     return `<video class="${cls}" src="${esc(item.src)}#t=0.1" muted loop playsinline preload="metadata" data-autoplay ${extra}></video>`;
@@ -1704,7 +1704,7 @@ function initBounce(id){
   if(!b) return;
   const img = b.querySelector("img"), pics = allImages();
   const light = u => /^photos\//.test(u) && /\.(jpe?g|png|webp)$/i.test(u) ? lightSrc(u) : u;   // small copy: the picture is tiny
-  img.onerror = () => { if(/\/m_[^/]*$/.test(img.src)) img.src = pics[k]; };
+  img.onerror = () => { if(img.src.includes("/m/photos/")) img.src = pics[k]; };
   img.src = light(pics[0]);
   let x = 40, y = 40, vx = 1.6, vy = 1.3, k = 0;
   const swap = () => { k = (k + 1) % pics.length; img.src = light(pics[k]); };
