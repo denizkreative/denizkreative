@@ -925,6 +925,7 @@ const UI = {
         kind: "Dicono di me", moreWork: "Altri lavori", back: "Indietro", home: "Home" }
 };
 let LANG = (() => {
+  try{ const q = new URLSearchParams(location.search).get("lang"); if(LANGS.includes(q)){ try{ localStorage.setItem("dk-language", q); }catch(_){} return q; } }catch(_){}
   try{ const s = localStorage.getItem("dk-language"); if(LANGS.includes(s)) return s; }catch(_){}
   return /^it\b/i.test(navigator.language || "") ? "it" : "en";
 })();

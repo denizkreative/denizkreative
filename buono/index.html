@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Buono regalo – DenizKreative</title>
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=DM+Mono:wght@400&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8f1a1f;--red2:#6e1216;--cream:#fbf3ea;--pink:#e98aa6;--ink:#0a0a0a}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--red);color:var(--cream);font:16px/1.5 Archivo,system-ui,sans-serif;min-height:100vh}
+a{color:inherit}
+.mono{font-family:"DM Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:980px;margin:0 auto;padding:22px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none}
+.brand img{width:20px;height:30px;object-fit:contain}
+.pill{background:var(--pink);color:var(--ink);font-size:11px;letter-spacing:.08em;padding:5px 8px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:30px;align-items:center;margin:40px 0 34px}
+.hero h1{margin:10px 0 14px;font-size:clamp(40px,7vw,68px);line-height:1}
+.hero p{margin:0;max-width:34em;font-size:17px}
+.hero .tree{width:100%;max-width:220px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.3))}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 26px}
+.price{border:1px solid rgba(251,243,234,.45);padding:11px 12px 12px;display:flex;flex-direction:column;gap:2px}
+.price b{font-weight:500;font-size:15px}
+.price .eur{font-size:18px;line-height:1.2}
+.price p{margin:4px 0 0;font-size:12px;opacity:.85;line-height:1.35}
+.sec{margin:0 0 14px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.choice button{font:inherit;cursor:pointer;text-align:left;padding:18px 20px;border:1px solid rgba(251,243,234,.55);background:transparent;color:var(--cream);min-height:44px}
+.choice button b{display:block;font-weight:500;font-size:19px;margin-bottom:4px}
+.choice button span{font-size:14px;opacity:.85}
+.choice button[aria-pressed="true"]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+form{display:none;background:var(--cream);color:var(--ink);padding:28px clamp(18px,4vw,36px) 30px;gap:18px 24px;grid-template-columns:1fr 1fr}
+form.on{display:grid}
+.full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px}
+label .mono{color:#555}
+input,select,textarea{font:inherit;font-size:16px;padding:11px 12px;border:1px solid #bbb;background:#fff;color:var(--ink);border-radius:0;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pink);outline-offset:1px;border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{flex-direction:row;align-items:center;gap:0}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{border:1px solid var(--ink);padding:9px 14px;font-size:14px;cursor:pointer}
+.chips input:checked+span{background:var(--ink);color:var(--cream)}
+.chips input:focus-visible+span{outline:2px solid var(--pink);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{font:inherit;font-size:13px;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--cream);border:0;padding:15px 22px;cursor:pointer;min-height:44px}
+.btn.wa{background:#25d366;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.note{font-size:13px;color:#555}
+.done{display:none;background:var(--cream);color:var(--ink);padding:34px;text-align:center}
+.done.on{display:block}
+.done p{margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:34px 0 0;padding-top:22px;border-top:1px solid rgba(251,243,234,.35)}
+.steps b{display:block;font-weight:500;margin:6px 0 2px}
+.steps p{margin:0;font-size:14px;opacity:.9}
+.foot{margin-top:36px;font-size:12px;opacity:.75;display:flex;flex-wrap:wrap;gap:6px 16px}
+@media (max-width:860px){.prices{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  .hero{grid-template-columns:1fr;text-align:left;margin-top:26px}
+  .hero .tree{max-width:150px;order:-1}
+  .choice,form{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+}
+
+body{font-weight:500}
+.hero h1{font-family:Archivo,system-ui,sans-serif;font-style:normal;font-weight:500;text-transform:uppercase;font-size:clamp(34px,5vw,56px);line-height:1;letter-spacing:-.01em}
+.hero p{font-size:15px;text-transform:uppercase;line-height:1.3}
+.top .mono{background:var(--pink);color:var(--ink);padding:5px 8px;text-decoration:none;letter-spacing:.08em}
+h2.sec{font-family:"DM Mono",monospace!important;font-style:normal!important;font-size:11px!important;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.prices{display:block;border-top:1px solid rgba(251,243,234,.35)}
+.price{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:20px;align-items:baseline;border:0;border-bottom:1px solid rgba(251,243,234,.35);padding:14px 0}
+.price b{font-size:22px;text-transform:uppercase}
+.price .eur{order:3;font-size:22px;text-transform:uppercase;text-align:right;white-space:nowrap}
+.price p{margin:0;font-size:13px}
+.choice{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}
+.choice button{padding:9px 14px;border:1px solid rgba(251,243,234,.6);text-transform:uppercase;font-size:13px;letter-spacing:.04em;min-height:0}
+.choice button b{display:inline;font-size:13px;margin:0}
+.choice button span{display:none}
+.choice button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+form{gap:24px 30px}
+label .mono,.full>.mono{color:#777!important;font-size:10.5px}
+input,select,textarea{border:0;border-bottom:1px solid rgba(0,0,0,.25);background:transparent;padding:8px 0 10px}
+input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#e0301e}
+.chips span{border:1px solid rgba(0,0,0,.25);text-transform:uppercase;font-size:13px}
+.chips input:checked+span{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.btn{border-radius:999px;padding:15px 24px}
+.btn.wa{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+.done p.serif{font-family:Archivo,sans-serif!important;font-style:normal!important;text-transform:uppercase}
+.steps b{text-transform:uppercase;font-size:14px}
+.foot{text-transform:uppercase}
+@media (max-width:700px){.price{grid-template-columns:1fr auto}.price p{grid-column:1/-1;grid-row:2}}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);filter:blur(.4px);animation:fall var(--d) linear var(--dl) infinite}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.wrap{position:relative;z-index:1}
+</style>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "f6c4f4c729974007b20ea870ab13ee84"}'></script>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/?lang=it"><img src="/logo.png" alt=""><span class="pill">DENIZKREATIVE</span></a>
+    <a class="mono" href="/?lang=it">IL SITO →</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p class="mono">Buono regalo · Servizio fotografico</p>
+      <h1 class="serif">Un ricordo da regalare</h1>
+      <p>Ciao, sono Deniz, fotografa a Bologna. Qui puoi regalare un servizio fotografico a chi ami, oppure prenotare il tuo se hai ricevuto un buono.</p>
+    </div>
+    <img class="tree" src="/decor/albero.png" alt="">
+  </section>
+
+  <h2 class="serif sec" style="font-size:22px;font-weight:400">Cosa puoi regalare</h2>
+  <div class="prices">
+    <div class="price"><b>Mini</b><span class="eur">€80</span><p>Un breve servizio per una persona o una coppia, perfetto come primo regalo.</p></div>
+    <div class="price"><b>Coppia</b><span class="eur">€120</span><p>Uno shooting divertente, romantico e cinematografico per due innamorati ♡</p></div>
+    <div class="price"><b>Famiglia</b><span class="eur">€200</span><p>Per genitori, bambini, nonni: un ricordo di tutta la famiglia insieme.</p></div>
+    <div class="price"><b>Eventi</b><span class="eur">Preventivo</span><p>Matrimoni, battesimi, cresime e altre occasioni speciali.</p></div>
+  </div>
+
+  <div class="choice" role="group" aria-label="Cosa vuoi fare?">
+    <button type="button" data-f="regala" aria-pressed="true"><b>Voglio regalarlo</b><span>Ordina un buono per qualcuno</span></button>
+    <button type="button" data-f="ricevuto" aria-pressed="false"><b>Ho ricevuto un buono</b><span>Prenota il tuo servizio fotografico</span></button>
+  </div>
+
+  <form id="regala" class="on" novalidate>
+    <input type="hidden" name="_subject" value="Buono regalo – nuova richiesta">
+    <label><span class="mono">Il tuo nome</span><input name="Nome" required autocomplete="name"></label>
+    <label><span class="mono">Telefono / WhatsApp</span><input name="Telefono" type="tel" required autocomplete="tel"></label>
+    <label class="full"><span class="mono">Email</span><input name="Email" type="email" autocomplete="email"></label>
+    <div class="full"><span class="mono" style="color:#555">Quale servizio vuoi regalare?</span>
+      <div class="chips" style="margin-top:8px">
+        <label><input type="radio" name="Servizio" value="Mini · €80"><span>Mini · €80</span></label>
+        <label><input type="radio" name="Servizio" value="Coppia · €120" checked><span>Coppia · €120</span></label>
+        <label><input type="radio" name="Servizio" value="Famiglia · €200"><span>Famiglia · €200</span></label>
+        <label><input type="radio" name="Servizio" value="Evento · preventivo"><span>Evento · preventivo</span></label>
+        <label><input type="radio" name="Servizio" value="Lascio scegliere a chi lo riceve"><span>Decide chi lo riceve</span></label>
+      </div>
+    </div>
+    <label><span class="mono">Nome di chi lo riceve</span><input name="Destinatario"></label>
+    <label><span class="mono">Come vuoi riceverlo?</span><select name="Formato"><option>Stampato</option><option>PDF via WhatsApp/email</option></select></label>
+    <label class="full"><span class="mono">Messaggio (facoltativo)</span><textarea name="Messaggio" placeholder="Una dedica, una data, un'idea…"></textarea></label>
+    <div class="full actions"><button class="btn" type="submit">Invia richiesta →</button><a class="btn wa" data-wa="Ciao Deniz! Vorrei regalare un buono per un servizio fotografico." target="_blank" rel="noopener">WhatsApp</a></div>
+    <p class="full note">Ti rispondo io personalmente entro 24 ore. Il pagamento si fa dopo, con carta, contanti o bonifico: nessun pagamento sul sito.</p>
+  </form>
+
+  <form id="ricevuto" novalidate>
+    <input type="hidden" name="_subject" value="Buono regalo – prenotazione">
+    <label><span class="mono">Il tuo nome</span><input name="Nome" required autocomplete="name"></label>
+    <label><span class="mono">Telefono / WhatsApp</span><input name="Telefono" type="tel" required autocomplete="tel"></label>
+    <label><span class="mono">Chi ti ha regalato il buono?</span><input name="Regalato da"></label>
+    <label><span class="mono">Data che preferisci</span><input name="Data preferita" type="date"></label>
+    <div class="full"><span class="mono" style="color:#555">Che servizio vorresti?</span>
+      <div class="chips" style="margin-top:8px">
+        <label><input type="radio" name="Servizio" value="Coppia" checked><span>Coppia</span></label>
+        <label><input type="radio" name="Servizio" value="Famiglia"><span>Famiglia</span></label>
+        <label><input type="radio" name="Servizio" value="Ritratto"><span>Ritratto</span></label>
+        <label><input type="radio" name="Servizio" value="Non so ancora"><span>Non so ancora</span></label>
+      </div>
+    </div>
+    <label class="full"><span class="mono">Messaggio (facoltativo)</span><textarea name="Messaggio" placeholder="Un luogo, un'idea, una domanda…"></textarea></label>
+    <div class="full actions"><button class="btn" type="submit">Prenota →</button><a class="btn wa" data-wa="Ciao Deniz! Ho ricevuto un buono regalo e vorrei prenotare il servizio fotografico." target="_blank" rel="noopener">WhatsApp</a></div>
+    <p class="full note">Ti scrivo io per confermare data e luogo.</p>
+  </form>
+
+  <div class="done" id="done"><p class="serif" style="font-size:34px;margin:0">Grazie!</p><p>Ho ricevuto il tuo messaggio. Ti rispondo al più presto.</p></div>
+
+  <div class="steps">
+    <div><span class="mono">01</span><b>Scrivimi</b><p>Con il modulo o su WhatsApp.</p></div>
+    <div><span class="mono">02</span><b>Ricevi il buono</b><p>Stampato o in PDF, pronto da regalare.</p></div>
+    <div><span class="mono">03</span><b>Regalalo</b><p>Chi lo riceve sceglie il giorno, io mi occupo del resto.</p></div>
+  </div>
+
+  <footer class="foot"><span>denizkreative.it</span><span>WhatsApp 339 677 5515</span><span>@denizkreative</span><span>P.IVA 04210461200</span></footer>
+</div>
+<script>
+{
+document.querySelectorAll("[data-go]").forEach(a => a.addEventListener("click", () => { const b = document.querySelector(`[data-f="${a.dataset.go}"]`); if(b) b.click(); }));
+const sn = document.querySelector(".snow");
+if(sn) for(let i = 0; i < 46; i++){ const e = document.createElement("i"); const sz = 2 + Math.random() * 4;
+  e.style.cssText = `left:${Math.random()*100}%;--s:${sz}px;--o:${.25 + Math.random()*.5};--d:${9 + Math.random()*12}s;--dl:${-Math.random()*20}s;--x:${(Math.random()-.5)*80}px`; sn.appendChild(e); }
+const TO = "denizkreative@gmail.com", WA = "393396775515";
+document.querySelectorAll("[data-wa]").forEach(a => a.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(a.dataset.wa));
+const forms = document.querySelectorAll("form"), done = document.getElementById("done");
+document.querySelectorAll(".choice button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".choice button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  forms.forEach(f => f.classList.toggle("on", f.id === b.dataset.f)); done.classList.remove("on");
+}));
+forms.forEach(f => f.addEventListener("submit", async e => {
+  e.preventDefault();
+  const bad = [...f.querySelectorAll("[required]")].find(i => !i.value.trim());
+  if(bad){ bad.focus(); bad.style.borderColor = "#c8202c"; return; }
+  const data = Object.fromEntries(new FormData(f)); data._template = "table"; data._captcha = "false";
+  if(data.Email) data._replyto = data.Email;
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Invio…";
+  try{
+    const r = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TO), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+    if(!r.ok) throw 0;
+    f.classList.remove("on"); done.classList.add("on"); done.scrollIntoView({ behavior: "smooth", block: "center" });
+  }catch(_){
+    const pf = document.createElement("form"); pf.method = "POST"; pf.action = "https://formsubmit.co/" + encodeURIComponent(TO);
+    Object.entries({ ...data, _next: location.origin + "/buono/?ok=1" }).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; pf.appendChild(i); });
+    document.body.appendChild(pf); pf.submit();
+  }
+}));
+if(new URLSearchParams(location.search).get("ok")){ forms.forEach(f => f.classList.remove("on")); done.classList.add("on"); }
+}
+</script>
+</body>
+</html>
