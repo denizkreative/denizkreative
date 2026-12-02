@@ -638,6 +638,37 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
     cursor:image-set(url("decor/cursor-logo.png") 1x, url("decor/cursor-logo@2x.png") 2x) 4 2, auto!important}
 }
 
+/* music videos page: full-width grid, videos play right on the page */
+.mvx.has-feat{padding-top:0}
+.mvx-feat{margin:0 calc(var(--m) * -1) 44px;height:100vh;height:100svh}
+.mvx-feat .mvx-clip,.mvx-feat .mvx-yt{aspect-ratio:auto;height:100%}
+.mvx-feat .mvx-play{width:92px;height:92px;margin:-46px 0 0 -46px}
+.mvx-feat .mvx-play::after{left:37px;top:28px;border-width:18px 0 18px 28px}
+@media (max-width:900px){ .mvx-feat{height:auto;margin:0 calc(var(--m) * -1) 26px} .mvx-feat .mvx-clip,.mvx-feat .mvx-yt{aspect-ratio:16/9;height:auto} .mvx.has-feat{padding-top:64px} }
+.mvx:not(.has-feat){padding-top:120px}
+
+.mvx{position:relative;z-index:10;background:var(--white);padding:110px var(--m) 70px}
+.mvx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--g);align-items:end;margin-bottom:40px}
+.mvx-head h1{font-size:var(--big);font-weight:400;line-height:1}
+.mvx-head p{font-size:var(--small);max-width:36em;text-transform:none}
+.mvx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px var(--g)}
+.mvx-tile{margin:0}
+.mvx-yt,.mvx-clip{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;background:#111;overflow:hidden;cursor:pointer}
+.mvx-yt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease),filter .4s}
+.mvx-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 24px rgba(0,0,0,.3);transition:transform .3s var(--ease),background .3s}
+.mvx-play::after{content:"";position:absolute;left:27px;top:21px;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #111}
+@media (hover:hover){ .mvx-yt:hover img{transform:scale(1.04);filter:brightness(.85)} .mvx-yt:hover .mvx-play{transform:scale(1.1);background:var(--pink)} }
+.mvx-yt iframe,.mvx-clip video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover;background:#000}
+.mvx-tile figcaption{margin-top:10px;font-size:var(--small);line-height:1.25}
+@media (max-width:1100px){ .mvx-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:900px){
+  .mvx{padding:76px var(--m) 50px}
+  .mvx-head{grid-template-columns:1fr;gap:10px;margin-bottom:26px}
+  .mvx-grid{grid-template-columns:1fr;gap:22px}
+  .mvx-play{width:58px;height:58px;margin:-29px 0 0 -29px}
+  .mvx-play::after{left:23px;top:17px;border-width:12px 0 12px 19px}
+}
+
 /* ---------- spring blossoms ---------- */
 #app{position:relative}
 .deco{position:absolute;top:0;left:0;width:100%;height:100vh;height:100svh;pointer-events:none;z-index:35;overflow:hidden}
@@ -1063,12 +1094,14 @@ function altOf(item){
   const what = c ? c.title : (LANG === "it" ? "Fotografia" : "Photography");
   return `${what} – DenizKreative, ${LANG === "it" ? "fotografa e videomaker a Bologna" : "photographer and videomaker in Bologna"}`;
 }
+/* light copy for phones: photos/couples/05.jpg -> photos/couples/m_05.jpg (same folder, name starts with m_) */
+const lightSrc = u => u.replace(/\/([^/]+)$/, "/m_$1");
 function media(item, cls = "", extra = ""){
   if(item.kind === "video")
     return `<video class="${cls}" src="${esc(item.src)}#t=0.1" muted loop playsinline preload="metadata" data-autoplay ${extra}></video>`;
   // on phones use the light copy from the m/ folder (falls back to the original if there is none)
   if(isMobile() && /^photos\//.test(item.src || "") && /\.(jpe?g|png|webp)$/i.test(item.src))
-    return `<img class="${cls}" src="m/${esc(item.src)}" data-full="${esc(item.src)}" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}" alt="${esc(altOf(item))}" decoding="async" ${extra}>`;
+    return `<img class="${cls}" src="${esc(lightSrc(item.src))}" data-full="${esc(item.src)}" onerror="if(this.dataset.full){this.src=this.dataset.full;this.removeAttribute('data-full')}" alt="${esc(altOf(item))}" decoding="async" ${extra}>`;
   return `<img class="${cls}" src="${esc(item.src)}" alt="${esc(altOf(item))}" decoding="async" ${extra}>`;
 }
 
@@ -1582,6 +1615,56 @@ function pageServices(){
     ${footerHTML()}`;
 }
 
+
+/* ---------- Music videos page: a grid of YouTube videos (play right here) + the short clips ---------- */
+const posterSlug = n => String(n || "").replace(/\.[^.]+$/, "").toLowerCase().replace(/ /g, "-").replace(/[^a-z0-9-]/g, "");   // poster picture: decor/poster-<file name>.jpg
+function ytId(u){ const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; }
+function pageMusic(cat){
+  const C = window.SITE || {};
+  const allClips = realPhotos("music-videos").filter(p => p.kind === "video");
+  const listed = new Set();
+  const entries = (C.youtubeVideos || []).map(v => {
+    if(v.clip){ const it = allClips.find(p => p.name === v.clip); if(!it) return null; listed.add(it.name); return { clip: it, title: v.title || it.title }; }
+    const id = ytId(v.url); return id ? { id, title: v.title || "" } : null;
+  }).filter(Boolean);
+  if(C.showClips !== false) allClips.filter(p => !listed.has(p.name)).forEach(it => entries.push({ clip: it, title: it.title }));
+  const ci = CATS.indexOf(cat), pv = CATS[ci - 1], nn = CATS[ci + 1];
+  const nextBlock = `<nav class="more-work">${pv ? `<a class="mw-back" href="#${pv.slug}"><span class="mw-label">${L("back")}</span>← ${esc(pv.title)}</a>` : "<span></span>"}${nn ? `<a class="mw-next" href="#${nn.slug}"><span class="mw-label">${L("next")}</span>${esc(nn.title)} →</a>` : "<span></span>"}</nav>`;
+  const ytTile = v => `<figure class="mvx-tile">
+      <button class="mvx-yt" data-yt="${esc(v.id)}" aria-label="${LANG === "it" ? "Guarda" : "Play"} ${esc(v.title)}">
+        <img src="decor/yt-${esc(v.id)}.jpg" alt="" loading="lazy" onerror="if(!this.dataset.r){this.dataset.r=1;this.src='https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg'}else{this.style.opacity=0}"><span class="mvx-play" aria-hidden="true"></span></button>
+      ${v.title ? `<figcaption>${esc(v.title)}</figcaption>` : ""}</figure>`;
+  const clipTile = (it, title) => `<figure class="mvx-tile">
+      <div class="mvx-clip"><video src="${esc(it.src)}" poster="decor/poster-${esc(posterSlug(it.name))}.jpg" controls playsinline preload="none"></video></div>
+      ${title ? `<figcaption>${esc(title)}</figcaption>` : ""}</figure>`;
+  const featHTML = () => {
+    const f = String(C.musicVideoFeatured || "").trim(); if(!f) return "";
+    const id = ytId(f);
+    if(id) return `<div class="mvx-feat"><button class="mvx-yt" data-yt="${esc(id)}" aria-label="Play"><img src="decor/yt-${esc(id)}.jpg" alt="" onerror="this.src='https://i.ytimg.com/vi/${esc(id)}/maxresdefault.jpg'"><span class="mvx-play" aria-hidden="true"></span></button></div>`;
+    const it = allClips.find(p => p.name === f); if(!it) return "";
+    return `<div class="mvx-feat"><div class="mvx-clip"><video src="${esc(it.src)}" poster="decor/poster-${esc(posterSlug(it.name))}.jpg" autoplay muted loop playsinline controls preload="auto"></video></div></div>`;
+  };
+  return `<div class="mvx${String(C.musicVideoFeatured || "").trim() ? " has-feat" : ""}">
+      ${featHTML()}
+      <div class="mvx-grid">${entries.map(e => e.clip ? clipTile(e.clip, e.title) : ytTile(e)).join("")}</div>
+    </div>
+    ${nextBlock}
+    ${footerHTML()}`;
+}
+function initMusic(){
+  const stopAll = except => {
+    document.querySelectorAll(".mvx-yt.on").forEach(b => { if(b !== except){ b.classList.remove("on"); b.innerHTML = b.dataset.html; } });
+    document.querySelectorAll(".mvx-clip video").forEach(v => { if(v !== except) v.pause(); });
+  };
+  document.querySelectorAll(".mvx-yt").forEach(b => b.addEventListener("click", () => {
+    if(b.classList.contains("on")) return;
+    stopAll(b);
+    b.dataset.html = b.innerHTML; b.classList.add("on");
+    b.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  }));
+  document.querySelectorAll(".mvx-clip video").forEach(v => v.addEventListener("play", () => stopAll(v)));
+}
+
 /* ---------- behaviours ---------- */
 function initCarousel(id){
   const top = $(".top"), cards = [...document.querySelectorAll("#carousel .card")];
@@ -1620,8 +1703,8 @@ function initBounce(id){
   const b = $("#bounce"), f = $(".bounce-zone");
   if(!b) return;
   const img = b.querySelector("img"), pics = allImages();
-  const light = u => /^photos\//.test(u) && /\.(jpe?g|png|webp)$/i.test(u) ? "m/" + u : u;   // small copy: the picture is tiny
-  img.onerror = () => { if(img.src.includes("/m/photos/")) img.src = pics[k]; };
+  const light = u => /^photos\//.test(u) && /\.(jpe?g|png|webp)$/i.test(u) ? lightSrc(u) : u;   // small copy: the picture is tiny
+  img.onerror = () => { if(/\/m_[^/]*$/.test(img.src)) img.src = pics[k]; };
   img.src = light(pics[0]);
   let x = 40, y = 40, vx = 1.6, vy = 1.3, k = 0;
   const swap = () => { k = (k + 1) % pics.length; img.src = light(pics[k]); };
@@ -2195,7 +2278,10 @@ function render(keepScroll){
   updateChrome();
   document.documentElement.classList.toggle("lock", !h && !isMobile());
   setMenuText(cat ? cat.title : h === "services" ? L("services") : h === "book" ? (BK[LANG] || BK.en).title : "");
-  if(cat){
+  if(cat && cat.slug === "music-videos" && !CAN_EDIT){
+    app.innerHTML = pageMusic(cat); initMusic(); initBounce(id); addBlossoms("none");
+    document.title = `${cat.title} - ${DEFAULTS.name}`;
+  } else if(cat){
     app.innerHTML = pageCategory(cat); initCategory(cat); initBounce(id); addBlossoms(cat.slug === "couples" ? "couples" : "none");
     document.title = `${cat.title} - ${DEFAULTS.name}`;
   } else if(h === "about"){
@@ -2282,7 +2368,7 @@ async function fromGitHub(){
     const res = await fetch(`https://api.github.com/repos/${r.owner}/${r.repo}/contents/photos/${cat}`);
     if(res.status === 404) continue;
     if(!res.ok) throw new Error("GitHub " + res.status);
-    (await res.json()).forEach(f => { if(f.type === "file") list.push({ cat, name: f.name }); });
+    (await res.json()).forEach(f => { if(f.type === "file" && !/^m_/i.test(f.name)) list.push({ cat, name: f.name }); });   // m_ files = light copies for phones, not shown as photos
   }
   try{ sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), list })); }catch(_){}
   return list;
