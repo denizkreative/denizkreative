@@ -553,6 +553,18 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
   .about-cta{margin:8px 0 0}
 }
 
+/* About on computers: big photo on the left, text on the right, contact under the text */
+@media (min-width:901px){
+  .about-simple{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:1fr auto;column-gap:calc(var(--g)*3);
+    padding:calc(var(--m) + 56px) var(--m) var(--m);overflow:hidden}
+  .about-row{display:contents}
+  .about-photo{grid-column:1;grid-row:1 / span 2;width:100%;height:100%;aspect-ratio:auto;min-height:0}
+  .about-photo img{object-position:8% 50%}
+  .about-bio{grid-column:2;grid-row:1;align-self:center;width:auto;max-width:34em;margin:0;font-size:clamp(20px,1.6vw,32px);line-height:1.15}
+  .about-photo.empty + .about-bio{grid-column:1 / span 2}
+  .about-contact{position:static;grid-column:2;grid-row:2;left:auto;bottom:auto}
+}
+
 /* services */
 .services{padding-top:22vh}
 .svc-list{display:flex;flex-direction:column}
@@ -850,8 +862,9 @@ html.editing .mv-fields{display:flex}
 
 <div id="app"></div>
 
-<script src="content.js"></script>
-<script src="photos.js"></script>
+<!-- always load the newest content.js / photos.js (so changes show up right after an upload) -->
+<script>document.write('<script src="content.js?t=' + Date.now() + '"><\/script><script src="photos.js?t=' + Date.now() + '"><\/script>');</script>
+<noscript><script src="content.js"></script></noscript>
 <script>
 /* =================================================================
    DEFAULT CONTENT
@@ -1455,7 +1468,7 @@ function fitAbout(){
   bio.style.fontSize = "";
   if(isMobile()) return; // on phones the About page simply scrolls: keep the text readable
   const pic = box.querySelector(".about-photo:not(.empty)");
-  const room = () => box.clientHeight - (isMobile() ? contact.offsetHeight + 120 + 60 + (pic ? pic.offsetHeight + 18 : 0) : 150);
+  const room = () => bio.parentNode.clientHeight ? box.clientHeight - contact.offsetHeight - 140 : box.clientHeight - 150;
   let px = parseFloat(getComputedStyle(bio).fontSize);
   while(bio.scrollHeight > room() && px > 11){ px -= 1; bio.style.fontSize = px + "px"; }
 }
