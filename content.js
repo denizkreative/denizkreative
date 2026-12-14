@@ -62,6 +62,22 @@ window.SITE = {
   reviews: [
     {
       title:   "",
+      text:    "Deniz is nothing but very pleasant to hang out with. Being a solo traveller and camera shy she made sure she get to know me first before we start the shoot. I appreciate her dedication and professionalism throughout and her warmth really is something memorable to me. She knew exactly how to capture the best and most natural part of me in my best way.",
+      name:    "Serena",
+      about:   "Malaysia · December 2026",
+      aboutIT: "Malesia · Dicembre 2026",
+      stars:   5
+    },
+    {
+      title:   "Family photo shoot",
+      text:    "We did a family photo shoot with Deniz im Bologna. What a great experience for Christmas time! She was extremly friendly, she knew all the great spots and she was able to take natural photos from all of us together. We totally recommend.",
+      name:    "Cristina",
+      about:   "December 2026",
+      aboutIT: "Dicembre 2026",
+      stars:   5
+    },
+    {
+      title:   "",
       text:    "We had an amazing time with deniz! She was so professional she had the locations planned and made day of adjustments for rain. She did such a good job of giving helpful prompts for posing. We are so happy with our pictures! An absolute must if you want pictures on your travels. She is the best!",
       name:    "McKayla",
       about:   "November 2026",
