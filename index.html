@@ -572,10 +572,10 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
   .m-wa{flex:none;width:48px;height:48px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
   .m-wa[hidden]{display:none}
   
-  .reviews .rv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--m) * -1);padding:0 var(--m) 6px;max-width:none;width:auto;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch}
+  .reviews .rv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--m) * -1);padding:0 var(--m) 6px;max-width:none;width:auto;align-self:stretch;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}
   .reviews .rv-grid::-webkit-scrollbar{display:none}
-  .reviews .rv-grid .review{flex:0 0 86%;scroll-snap-align:center}
+  .reviews .rv-grid .review{flex:0 0 86%;min-width:0;scroll-snap-align:center}
   .rv-hint{display:block;text-align:center;font:400 10px/1 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;opacity:.45;margin-top:14px}
 }
 .rv-hint{display:none}
