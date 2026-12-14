@@ -64,8 +64,8 @@ window.SITE = {
       title:   "",
       text:    "Deniz is nothing but very pleasant to hang out with. Being a solo traveller and camera shy she made sure she get to know me first before we start the shoot. I appreciate her dedication and professionalism throughout and her warmth really is something memorable to me. She knew exactly how to capture the best and most natural part of me in my best way.",
       name:    "Serena",
-      about:   "Malaysia · December 2026",
-      aboutIT: "Malesia · Dicembre 2026",
+      about:   "December 2026",
+      aboutIT: "Dicembre 2026",
       stars:   5
     },
     {
