@@ -42,7 +42,7 @@ window.SITE = {
   about: "Hi! My name is Deniz, and I’m the photographer behind DenizKreative.\nI’m based in Bologna, Italy, but I can travel wherever you are! I shoot couples, and I also work with families and individuals for portraits.\nI specialize in digital, for a more cinematic and nostalgic style, and I also shoot film for a more timeless and traditional look.",
 
   categories: {
-    "couples":      "Very fun, romantic, cinematic photoshoot through charming streets, bookstores, cozy coffee shops or wherever you choose. With an authentic, editorial style, I’ll capture natural moments.",
+    "couples":      "Very fun, romantic, cinematic photoshoots for couples and families, through charming streets, bookstores, cozy coffee shops or wherever you choose. With an authentic, editorial style, I’ll capture natural moments. Choose a session to see the whole story.",
     "editorial":    "Fashion, Music and portrait stories For brands and designers.",
     "music-videos": "Music videos and visual content for artists: concept, direction, shooting and edit. Press play to watch them right here."
   },
@@ -101,7 +101,7 @@ window.SITE = {
     tagline: "Sono Deniz, fotografa e videomaker a Bologna. Racconto coppie, elopement, editoriali e videoclip.\nIn pellicola e in digitale.",
     about: "Ciao! Mi chiamo Deniz e sono la fotografa dietro DenizKreative.\nVivo a Bologna, ma posso raggiungerti ovunque tu sia! Fotografo coppie, e lavoro anche con famiglie e singole persone per ritratti.\nMi specializzo nel digitale, per uno stile più cinematografico e nostalgico, e scatto anche in pellicola per un look più classico e senza tempo.",
     categories: {
-      "couples":      "Uno shooting divertente, romantico e cinematografico tra stradine affascinanti, librerie, caffè accoglienti o dove preferite voi. Con uno stile autentico ed editoriale, catturerò momenti naturali.",
+      "couples":      "Shooting divertenti, romantici e cinematografici per coppie e famiglie, tra stradine affascinanti, librerie, caffè accoglienti o dove preferite voi. Con uno stile autentico ed editoriale, catturerò momenti naturali. Scegli un servizio per vedere tutta la storia.",
       "editorial":    "Storie di moda, musica e ritratto per brand e designer.",
       "music-videos": "Videoclip e contenuti visivi per artisti: idea, regia, riprese e montaggio. Premi play per guardarli qui."
     },

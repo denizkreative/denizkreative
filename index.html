@@ -12,11 +12,11 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DenizKreative - Photographer and Videomaker</title>
-<meta name="description" content="DenizKreative is a photographer and videomaker based in Bologna. Couples, elopements, editorial and music videos.">
+<meta name="description" content="DenizKreative is a photographer and videomaker based in Bologna. Couples, families, elopements, editorial and music videos.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DenizKreative">
 <meta property="og:title" content="DenizKreative – Photographer & Videomaker, Bologna">
-<meta property="og:description" content="Couples, elopements, editorial and music videos. Film and digital.">
+<meta property="og:description" content="Couples, families, elopements, editorial and music videos. Film and digital.">
 <meta property="og:image" content="https://denizkreative.it/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -410,6 +410,32 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
 .gallery{width:calc(var(--col)*5 + var(--g)*4.5 + var(--m));margin-left:auto;columns:2;column-gap:var(--gap-s);padding-top:var(--gap-s);min-height:50vh}
 .tile{position:relative;break-inside:avoid;margin-bottom:var(--gap-s);cursor:zoom-in;background:#eee}
 .tile img,.tile video{width:100%;height:auto}
+.album{cursor:pointer;background:#ddd;overflow:hidden}
+.album img{aspect-ratio:4/5;object-fit:cover;display:block}
+.album::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,0));pointer-events:none}
+.album .al-no{position:absolute;left:10px;top:10px;margin:0;background:var(--pink);color:var(--black);font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.08em;line-height:1;padding:5px 7px;pointer-events:none}
+.album .al-txt{position:absolute;left:14px;right:14px;bottom:14px;z-index:1;margin:0;color:#fff;pointer-events:none}
+.album .al-name{display:block;font-size:clamp(18px,2vw,28px);line-height:1}
+.gallery.alb{columns:auto;padding-bottom:calc(var(--m) + 24px)}
+.al-cols{columns:2;column-gap:var(--gap-s)}
+.al-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-s)}
+.al-grid .album{margin:0}
+.album .al-sub{display:flex;gap:6px;margin-top:8px;font-family:"DM Mono",monospace;font-size:10.5px;letter-spacing:.1em;opacity:.9}
+.album .al-c::before{content:"· "}
+.album .al-go{margin-left:auto}
+@media (hover:hover){ .album img{transition:transform .7s cubic-bezier(.2,.8,.2,1)} .album:hover img{transform:scale(1.04)} .album .al-go{opacity:0;transform:translateX(-6px);transition:opacity .3s,transform .3s} .album:hover .al-go{opacity:1;transform:none} }
+@media (max-width:900px){ .album .al-txt{left:10px;right:10px;bottom:10px} .album .al-sub{flex-direction:column;gap:3px} .album .al-c::before{content:none} .album .al-go{display:none} }
+.al-bar{margin:0 0 var(--gap-s);display:flex;flex-direction:column;gap:12px}
+.al-bar button{align-self:flex-start;background:none;border:0;padding:0;font:inherit;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:inherit;opacity:.7}
+.al-bar button:hover{opacity:1}
+.al-bar h2{margin:0;font-size:clamp(28px,3.4vw,48px);font-weight:500;line-height:.95}
+.al-bar p{margin:0;font-family:"DM Mono",monospace;font-size:11px;letter-spacing:.1em}
+.al-cols .tile .credit{display:none}
+.al-end{display:flex;justify-content:space-between;gap:16px;padding:18px 0 6px;border-top:1px solid rgba(0,0,0,.12);margin-top:6px}
+.al-end button{background:none;border:0;padding:6px 0;font:inherit;text-transform:uppercase;cursor:pointer;color:inherit;font-size:clamp(14px,1.3vw,18px)}
+@media (hover:hover){ .al-end button:hover{opacity:.55} }
+@media (max-width:900px){ .al-bar{padding-top:46px} .al-bar button{padding:8px 0;font-size:12px;opacity:.85} }
+.al-bar p span{background:var(--pink);color:var(--black);padding:4px 6px;margin-right:8px}
 .tile .cap{position:absolute;left:8px;bottom:8px;right:8px;font-size:var(--small);color:#fff;mix-blend-mode:difference;pointer-events:none}
 
 .tile .credit{position:absolute;left:10px;top:10px;right:10px;margin:0;display:flex;align-items:center;gap:7px;pointer-events:none;
@@ -908,7 +934,7 @@ const UI = {
   en: { works: "My works", services: "Services", about: "About", close: "Close", portfolio: "Portfolio", info: "Info",
         viewAll: "View all", contact: "Contact", next: "Next", prev: "Prev", view: "View", workWithMe: "Work with me",
         watch: "Watch", enquire: "Enquire", seeWork: "See the work", item: "item", items: "items",
-        "cat.couples": "Couples & Elopements", "cat.editorial": "Editorial", "cat.music-videos": "Music Videos",
+        "cat.couples": "Couples & Families", allSessions: "All sessions", family: "Family", familySession: "Family session", photo: "photo", photos: "photos", sessions: "sessions", open: "Open", "cat.editorial": "Editorial", "cat.music-videos": "Music Videos",
         role: "Photographer and Videomaker", enquiry: "Enquiry",
         contactMe: "Contact me", talkTitle: "Let’s talk", talkText: "Tell me about your idea, your date or your project. I usually reply the same day.",
         priceNote: "Every project is different, so prices are on request. Write me and I’ll send you a tailored quote.",
@@ -917,7 +943,7 @@ const UI = {
   it: { works: "I miei lavori", services: "Servizi", about: "Chi sono", close: "Chiudi", portfolio: "Portfolio", info: "Info",
         viewAll: "Vedi tutto", contact: "Contatti", next: "Avanti", prev: "Indietro", view: "Guarda", workWithMe: "Lavoriamo insieme",
         watch: "Guarda il video", enquire: "Scrivimi", seeWork: "Guarda i lavori", item: "foto", items: "foto",
-        "cat.couples": "Coppie & Elopement", "cat.editorial": "Editoriale", "cat.music-videos": "Videoclip",
+        "cat.couples": "Coppie & Famiglie", allSessions: "Tutti i servizi", family: "Famiglia", familySession: "Servizio di famiglia", photo: "foto", photos: "foto", sessions: "servizi", open: "Apri", "cat.editorial": "Editoriale", "cat.music-videos": "Videoclip",
         role: "Fotografa e Videomaker", enquiry: "Richiesta",
         contactMe: "Contattami", talkTitle: "Parliamone", talkText: "Raccontami la tua idea, la data o il progetto. Di solito rispondo in giornata.",
         priceNote: "Ogni progetto è diverso, quindi il prezzo è su richiesta. Scrivimi e ti mando un preventivo su misura.",
@@ -1170,7 +1196,7 @@ const BK = {
     msgPh: "Your idea, the mood you love, the story behind the day…", send: "Send request", sending: "Sending…", wa: "Or send on WhatsApp",
     note: "Your details are only used to reply to you.", required: "Please fill in your name and a valid email.", pickType: "Please choose a type of shoot.",
     fail: "Something went wrong. Please try WhatsApp or email instead.", doneT: "Thank you!", doneP: "Your request is on its way. I’ll write you back within a day. If it’s urgent, message me on WhatsApp.",
-    types: ["Couples", "Elopement", "Engagement", "Editorial", "Music video", "Other"], finds: ["Instagram", "Google", "A friend", "Hotel / B&B", "Other"],
+    types: ["Couples", "Family", "Elopement", "Engagement", "Editorial", "Music video", "Other"], finds: ["Instagram", "Google", "A friend", "Hotel / B&B", "Other"],
     subj: "New booking request" },
   it: { title: "Prenota uno shooting", intro: "Raccontami cosa hai in mente: ti rispondo entro un giorno con la disponibilità e un preventivo su misura. Senza impegno.",
     name: "Il tuo nome", email: "Email", phone: "WhatsApp / telefono", type: "Tipo di servizio", date: "Data preferita", flexible: "Le mie date sono flessibili",
@@ -1178,7 +1204,7 @@ const BK = {
     msgPh: "La tua idea, l’atmosfera che ami, la storia dietro quel giorno…", send: "Invia richiesta", sending: "Invio…", wa: "Oppure scrivimi su WhatsApp",
     note: "I tuoi dati servono solo per risponderti.", required: "Inserisci il tuo nome e un’email valida.", pickType: "Scegli il tipo di servizio.",
     fail: "Qualcosa non ha funzionato. Scrivimi su WhatsApp o per email.", doneT: "Grazie!", doneP: "La tua richiesta è arrivata. Ti rispondo entro un giorno. Se è urgente, scrivimi su WhatsApp.",
-    types: ["Coppia", "Elopement", "Fidanzamento", "Editoriale", "Videoclip", "Altro"], finds: ["Instagram", "Google", "Un’amica / un amico", "Hotel / B&B", "Altro"],
+    types: ["Coppia", "Famiglia", "Elopement", "Fidanzamento", "Editoriale", "Videoclip", "Altro"], finds: ["Instagram", "Google", "Un’amica / un amico", "Hotel / B&B", "Altro"],
     subj: "Nuova richiesta di prenotazione" }
 };
 let bookPrefill = "";
@@ -1415,6 +1441,46 @@ function groupByCredit(list){
   const g = it => { const key = (it.cat || "") + "/" + (it.name || ""); const i = groups.findIndex(c => (c.photos || []).some(f => f.replace(/^photos\//, "") === key)); return i < 0 ? groups.length : i; };
   return list.map((it, i) => [it, i]).sort((a, b) => g(a[0]) - g(b[0]) || a[1] - b[1]).map(x => x[0]);
 }
+let ALBUM = null;
+function albumsOf(slug){
+  const C = window.SITE || {}, groups = C.credits || [], list = realPhotos(slug);
+  const key = it => (it.cat || "") + "/" + (it.name || "");
+  const out = groups.map(c => ({ name: c.name, role: (LANG === "it" && c.roleIT) ? c.roleIT : (c.role || ""), items: list.filter(it => (c.photos || []).some(f => f.replace(/^photos\//, "") === key(it))) })).filter(a => a.items.length);
+  const rest = list.filter(it => !out.some(a => a.items.includes(it)));
+  if(rest.length) out.push({ name: L("family"), role: L("familySession"), items: rest });
+  return out;
+}
+const albumMode = cat => cat.slug === "couples" && !CAN_EDIT && albumsOf(cat.slug).length > 1;
+const nPhotos = n => `${n} ${n === 1 ? L("photo") : L("photos")}`;
+function galleryInner(cat){
+  if(!albumMode(cat)) return groupByCredit(itemsOf(cat.slug)).map((it, k) => tileHTML(it, k, cat)).join("");
+  const al = albumsOf(cat.slug);
+  if(ALBUM !== null && al[ALBUM]){
+    const a = al[ALBUM];
+    const nx = al[(ALBUM + 1) % al.length];
+    return `<div class="al-bar"><button type="button" data-albums>← ${esc(L("allSessions"))}</button><h2>${esc(a.name)}</h2><p>${esc(a.role)} · ${nPhotos(a.items.length)}</p></div><div class="al-cols">` + a.items.map((it, k) => tileHTML(it, k, cat)).join("") + `</div>` +
+      `<div class="al-end"><button type="button" data-albums>← ${esc(L("allSessions"))}</button><button type="button" data-album="${(ALBUM + 1) % al.length}">${esc(nx.name)} →</button></div>`;
+  }
+  return `<div class="al-grid">` + al.map((a, k) => `<figure class="tile album" data-album="${k}" data-cursor="${L("open")}">${media(a.items[0], "", 'loading="lazy"')}<p class="al-txt"><span class="al-name">${esc(a.name)}</span><span class="al-sub"><span>${esc(a.role)}</span><span class="al-c">${nPhotos(a.items.length)}</span><span class="al-go">${esc(L("open"))} →</span></span></p></figure>`).join("") + "</div>";
+}
+function showAlbum(cat){
+  const g = $("#gallery"); if(!g) return;
+  g.innerHTML = galleryInner(cat);
+  const y = g.getBoundingClientRect().top + scrollY - (isMobile() ? 0 : 70);
+  scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+}
+addEventListener("popstate", e => {
+  const cat = CATS.find(c => c.slug === location.hash.slice(1));
+  if(!cat || !albumMode(cat) || !$("#gallery")) return;
+  const k = e.state && typeof e.state.album === "number" ? e.state.album : null;
+  if(k === ALBUM) return;
+  ALBUM = k; showAlbum(cat);
+});
+function galleryItems(cat){
+  if(!albumMode(cat)) return groupByCredit(itemsOf(cat.slug));
+  const al = albumsOf(cat.slug);
+  return ALBUM !== null && al[ALBUM] ? al[ALBUM].items : [];
+}
 function tileHTML(it, idx, cat){
   const isMV = cat.slug === "music-videos";
   const who = !isMV && !it.ph ? creditOf(it) : "";
@@ -1433,6 +1499,7 @@ function tileHTML(it, idx, cat){
 }
 
 function pageCategory(cat){
+  ALBUM = null;
   const i = CATS.indexOf(cat), next = CATS[i + 1];
   const items = groupByCredit(itemsOf(cat.slug)), real = realPhotos(cat.slug).length;
   const nx = CATS[(CATS.indexOf(cat) + 1) % CATS.length];
@@ -1442,14 +1509,14 @@ function pageCategory(cat){
   return `<div class="wrapper">
       <div class="cover-wrap">${media(coverOf(cat.slug), "thumbnail")}
         ${CAN_EDIT && !real ? `<p class="cover-note edit-only">Add photos below. The first one becomes the cover.</p>` : ""}</div>
-      <div class="gallery${cat.slug === "music-videos" ? " mv" : ""}" id="gallery">
+      <div class="gallery${cat.slug === "music-videos" ? " mv" : ""}${albumMode(cat) ? " alb" : ""}" id="gallery">
         ${CAN_EDIT ? `<label class="dropzone" id="drop">+ Add photos${cat.slug === "music-videos" ? " or clips" : ""}
           <small>Click or drop files here · JPG, PNG, WebP${cat.slug === "music-videos" ? " · MP4 up to 20 MB" : ""}</small>
           <input type="file" id="fileInput" multiple accept="${accept}" hidden></label>` : ""}
-        ${items.map((it, k) => tileHTML(it, k, cat)).join("")}
+        ${galleryInner(cat)}
       </div>
       <div class="p-desc" id="pdesc"><p class="title">${esc(cat.title)}</p>${ed("cat." + cat.slug, cat.desc)}
-        <p>${real ? `${real} ${real === 1 ? L("item") : L("items")}` : ""}</p></div>
+        <p>${albumMode(cat) ? "" : real ? `${real} ${real === 1 ? L("item") : L("items")}` : ""}</p></div>
     </div>
     ${cat.slug === "couples" ? reviewsHTML() : ""}
     ${nextBlock}
@@ -1673,15 +1740,23 @@ function initCategory(cat){
   const d = $("#pdesc");
   const set = () => d.style.setProperty("--dh", d.offsetHeight + "px");
   set(); addEventListener("resize", set);
-  const items = groupByCredit(itemsOf(cat.slug));
   $("#gallery").addEventListener("click", e => {
     if(e.target.closest("a")) return;
+    const g = $("#gallery"), al = e.target.closest("[data-album]"), back = e.target.closest("[data-albums]");
+    if(al || back){
+      const was = ALBUM;
+      ALBUM = al ? +al.dataset.album : null;
+      if(ALBUM !== null && was === null) history.pushState({ album: ALBUM }, "");
+      else history.replaceState({ album: ALBUM }, "");
+      showAlbum(cat);
+      return;
+    }
     const tile = e.target.closest(".tile");
     if(!tile) return;
     const btn = e.target.closest("[data-act]");
     if(btn){ e.stopPropagation(); tileAction(btn, tile, cat); return; }
     if(document.documentElement.classList.contains("editing")) return;
-    openLB(items, +tile.dataset.idx);
+    openLB(galleryItems(cat), +tile.dataset.idx);
   });
   if(CAN_EDIT){
     const fi = $("#fileInput"), dz = $("#drop");
@@ -1985,7 +2060,7 @@ addEventListener("mousemove", e => {
 const FX_NAMES = ["glitter", "embers", "confetti", "ring", "focus", "engagement", "red", "none"];
 const isPreviewHost = !/(^|\.)denizkreative\.(it|github\.io)$/i.test(location.hostname);
 const FX_PAGES = ["couples", "editorial", "music-videos"];
-const ENGAGEMENT_RING = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -26 40 48" class="rg"> <defs> <linearGradient id="rgBand" x1="0" y1="0" x2="1" y2="0"> <stop offset="0" stop-color="#8a6420"/><stop offset=".18" stop-color="#e9c876"/><stop offset=".34" stop-color="#fff4cf"/> <stop offset=".52" stop-color="#c79a3c"/><stop offset=".78" stop-color="#f2d995"/><stop offset="1" stop-color="#7d5a1c"/> </linearGradient> <linearGradient id="rgBack" x1="0" y1="0" x2="1" y2="0"> <stop offset="0" stop-color="#6e4f18"/><stop offset=".5" stop-color="#b38a3a"/><stop offset="1" stop-color="#6e4f18"/> </linearGradient> <linearGradient id="rgCrown" x1="0" y1="0" x2="1" y2="1"> <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#e9eef3"/><stop offset="1" stop-color="#b9c4cf"/> </linearGradient> <linearGradient id="rgPav" x1="0" y1="0" x2="1" y2="0"> <stop offset="0" stop-color="#9aa6b2"/><stop offset=".3" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd8e0"/><stop offset=".8" stop-color="#f7f9fb"/><stop offset="1" stop-color="#8d99a5"/> </linearGradient> </defs> <path d="M-11.5 7 A11.5 9 0 0 1 11.5 7" fill="none" stroke="url(#rgBack)" stroke-width="1.5"/> <path d="M-11.5 7 A11.5 9 0 0 0 11.5 7" fill="none" stroke="url(#rgBand)" stroke-width="1.9" stroke-linecap="round"/> <path d="M-9 11.6 A11.5 9 0 0 0 4 15.6" fill="none" stroke="#fffbe8" stroke-width=".5" stroke-linecap="round" opacity=".85"/> <path d="M-3.4 -1.6 L-1.6 -6.2 M3.4 -1.6 L1.6 -6.2" stroke="#c9a04a" stroke-width=".9" stroke-linecap="round"/> <path d="M-4.6 -5.6 L-3 -1.4 M4.6 -5.6 L3 -1.4" stroke="#e8cf86" stroke-width=".8" stroke-linecap="round"/> <path d="M-3.6 -1.4 Q0 .6 3.6 -1.4" fill="none" stroke="url(#rgBand)" stroke-width="1.1" stroke-linecap="round"/> <path d="M-5.6 -8.4 L5.6 -8.4 L0 -1.2 Z" fill="url(#rgPav)"/> <path d="M-5.6 -8.4 L-1.8 -8.4 L0 -1.2 M5.6 -8.4 L1.8 -8.4 L0 -1.2" fill="none" stroke="#7f8b97" stroke-width=".22" opacity=".8"/> <path d="M-5.6 -8.4 L-3.4 -10.6 L3.4 -10.6 L5.6 -8.4 Z" fill="url(#rgCrown)"/> <path d="M-3.4 -10.6 L-2 -8.4 L0 -10.6 L2 -8.4 L3.4 -10.6 M-5.6 -8.4 L5.6 -8.4" fill="none" stroke="#8b97a3" stroke-width=".22"/> <circle cx="-5.2" cy="-8.7" r=".7" fill="#e9cc7c"/><circle cx="5.2" cy="-8.7" r=".7" fill="#e9cc7c"/> <path d="M-1.2 -6 L-.4 -4.2 L-1.9 -4.4 Z" fill="#ffd9a8" opacity=".7"/><path d="M1.6 -6.6 L2.4 -5.4 L1.1 -5.2 Z" fill="#bfe3ff" opacity=".8"/> <path d="M-2.6 -10 L-1.6 -10 L-2.3 -9 Z" fill="#fff"/> </svg>`;
+const ENGAGEMENT_RING = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -26 40 48" class="rg"><defs><linearGradient id="hrt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4a9bf"/><stop offset="1" stop-color="#e06f92"/></linearGradient></defs><path d="M0 14 C-4 10 -15 3 -15 -5 C-15 -10.5 -11 -14 -6.8 -14 C-3.8 -14 -1.4 -12.2 0 -9.6 C1.4 -12.2 3.8 -14 6.8 -14 C11 -14 15 -10.5 15 -5 C15 3 4 10 0 14 Z" fill="url(#hrt)"/><path d="M-10.5 -7.5 C-10.5 -10 -8.6 -11.3 -6.6 -11.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></svg>`;
 const fxMouse = () => FX_PAGES.includes(location.hash.slice(1)) && !reduceMotion && matchMedia("(hover:hover) and (pointer:fine)").matches;
 const WARM = ["#c8102e", "#e0301e", "#ff4f1f", "#ff7a2a", "#ff9a3c", "#e5383b"];
 const pickOne = a => a[Math.floor(Math.random() * a.length)];
