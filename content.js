@@ -62,6 +62,14 @@ window.SITE = {
   reviews: [
     {
       title:   "",
+      text:    "We really enjoyed this activity. We had a photoshoot as a family with Deniz. It was just perfect and what we expected. Engaging, relaxed. Deniz also told us a few interesting facts. It was our 1st day in bologna and it was really good to walk around the city with Deniz as we went through a few sightseeing spots. She was really good at advising about posing etc. really glad I booked it and now we have beautiful photos from holidays as a family. I liked all the photos what I expected and even better. Highly recommend to have this type of photoshoots as you will appreciate these good quality professional photos after! Thank you so much.",
+      name:    "Ekaterin",
+      about:   "December 2026",
+      aboutIT: "Dicembre 2026",
+      stars:   5
+    },
+    {
+      title:   "",
       text:    "Deniz is nothing but very pleasant to hang out with. Being a solo traveller and camera shy she made sure she get to know me first before we start the shoot. I appreciate her dedication and professionalism throughout and her warmth really is something memorable to me. She knew exactly how to capture the best and most natural part of me in my best way.",
       name:    "Serena",
       about:   "December 2026",

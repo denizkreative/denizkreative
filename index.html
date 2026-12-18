@@ -599,12 +599,14 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
   .m-wa[hidden]{display:none}
   
   .reviews .rv-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--m) * -1);padding:0 var(--m) 6px;max-width:none;width:auto;align-self:stretch;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:flex-start}
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;align-items:stretch;columns:auto}
   .reviews .rv-grid::-webkit-scrollbar{display:none}
-  .reviews .rv-grid .review{flex:0 0 86%;min-width:0;scroll-snap-align:center}
-  .rv-hint{display:block;text-align:center;font:400 10px/1 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;opacity:.45;margin-top:14px}
+  .reviews .rv-grid .review{flex:0 0 86%;min-width:0;scroll-snap-align:center;margin:0}
+  .reviews .rv-dots{display:flex;justify-content:center;gap:7px;margin-top:-8px}
+  .rv-dots i{width:6px;height:6px;border-radius:50%;background:rgba(0,0,0,.18);transition:background .25s,transform .25s}
+  .rv-dots i.on{background:var(--pink);transform:scale(1.25)}
+  .reviews .rv-head .rv-score{font-size:36px}
 }
-.rv-hint{display:none}
 @media (hover:hover) and (pointer:fine){
   html:not([data-page="couples"]):not([data-page="editorial"]):not([data-page="music-videos"]),
   html:not([data-page="couples"]):not([data-page="editorial"]):not([data-page="music-videos"]) *:not(input):not(textarea):not(select){
@@ -742,7 +744,17 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
 
 .reviews{position:relative;z-index:10;background:var(--white);padding:110px var(--m) 56px;display:flex;flex-direction:column;align-items:center;gap:28px;font-family:"DM Mono",ui-monospace,Menlo,monospace}
 .reviews .label{font-size:11px;letter-spacing:.14em;opacity:.5}
-.rv-grid{width:100%;max-width:1040px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:start}
+.rv-grid{width:100%;max-width:1040px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch}
+.rv-head{display:flex;align-items:center;gap:14px;margin-top:-12px}
+.rv-head .rv-score{font-family:var(--font);font-size:44px;line-height:1;letter-spacing:-.01em}
+.rv-head .rv-stars{font-size:18px}
+.rv-head .rv-count{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.review blockquote{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
+.review.open blockquote{display:block;-webkit-line-clamp:unset;overflow:visible}
+.rv-read{align-self:flex-start;background:none;border:0;padding:0;margin-top:-6px;font:inherit;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--black);border-bottom:1px solid var(--pink);padding-bottom:2px;cursor:pointer}
+.review cite{margin-top:auto}
+.rv-dots{display:none}
+.rv-grid.has-open{align-items:start}
 .review{position:relative;margin:0;background:#fff;border:1px solid rgba(0,0,0,.08);padding:64px 30px 26px;display:flex;flex-direction:column;gap:16px;text-align:left}
 .review::before{content:"\201C";position:absolute;top:14px;left:26px;font-family:Georgia,"Times New Roman",serif;font-size:72px;line-height:1;color:var(--pink)}
 .rv-top{position:absolute;top:30px;right:30px;display:flex;align-items:center;gap:12px}
@@ -1581,8 +1593,35 @@ function reviewsHTML(){
   const pick = (r, k) => (LANG === "it" && r[k + "IT"] && r[k + "IT"].trim()) ? r[k + "IT"] : (r[k] || "");
   const list = (C.reviews || []).map(r => ({ title: pick(r, "title"), text: pick(r, "text"), name: r.name || "", about: pick(r, "about"), stars: +r.stars || 0, source: r.source || "" })).filter(r => r.text && r.text.trim());
   if(!list.length) return "";
-  return `<section class="reviews"><p class="label">${L("kind")}</p><div class="rv-grid">
-    ${list.map(r => `<figure class="review">${(r.stars || r.source) ? `<div class="rv-top">${r.source ? `<span class="rv-src">${esc(r.source)}</span>` : ""}${r.stars ? `<span class="rv-stars" aria-label="${r.stars} stars">${"★".repeat(Math.min(5, r.stars))}</span>` : ""}</div>` : ""}${r.title ? `<p class="rv-title">${esc(r.title.trim())}</p>` : ""}<blockquote>${esc(r.text.trim())}</blockquote>${r.name ? `<cite><b>${esc(r.name)}</b>${r.about ? `<span>${esc(r.about)}</span>` : ""}</cite>` : ""}</figure>`).join("")}</div>${list.length > 1 ? `<p class="rv-hint">${LANG === "it" ? "← scorri →" : "← swipe →"}</p>` : ""}${C.reviewsLink ? `<a class="rv-more" href="${esc(C.reviewsLink)}" target="_blank" rel="noopener noreferrer">${LANG === "it" ? "Tutte le recensioni su Airbnb" : "All reviews on Airbnb"} ↗</a>` : ""}</section>`;
+  const rated = list.filter(r => r.stars), avg = rated.length ? rated.reduce((a, r) => a + Math.min(5, r.stars), 0) / rated.length : 0;
+  const head = avg ? `<div class="rv-head"><span class="rv-score">${avg.toFixed(1)}</span><span class="rv-stars" aria-hidden="true">★★★★★</span><span class="rv-count">${list.length} ${LANG === "it" ? "recensioni" : "reviews"}</span></div>` : "";
+  return `<section class="reviews"><p class="label">${L("kind")}</p>${head}<div class="rv-grid">
+    ${list.map(r => `<figure class="review">${(r.stars || r.source) ? `<div class="rv-top">${r.source ? `<span class="rv-src">${esc(r.source)}</span>` : ""}${r.stars ? `<span class="rv-stars" aria-label="${r.stars} stars">${"★".repeat(Math.min(5, r.stars))}</span>` : ""}</div>` : ""}${r.title ? `<p class="rv-title">${esc(r.title.trim())}</p>` : ""}<blockquote>${esc(r.text.trim())}</blockquote><button type="button" class="rv-read" hidden>${LANG === "it" ? "Leggi tutto" : "Read more"}</button>${r.name ? `<cite><b>${esc(r.name)}</b>${r.about ? `<span>${esc(r.about)}</span>` : ""}</cite>` : ""}</figure>`).join("")}</div>${list.length > 1 ? `<div class="rv-dots" aria-hidden="true">${list.map((_, k) => `<i${k ? "" : ' class="on"'}></i>`).join("")}</div>` : ""}${C.reviewsLink ? `<a class="rv-more" href="${esc(C.reviewsLink)}" target="_blank" rel="noopener noreferrer">${LANG === "it" ? "Tutte le recensioni su Airbnb" : "All reviews on Airbnb"} ↗</a>` : ""}</section>`;
+}
+function initReviews(){
+  const sec = $(".reviews"); if(!sec) return;
+  const g = sec.querySelector(".rv-grid"), dots = [...sec.querySelectorAll(".rv-dots i")];
+  const check = () => sec.querySelectorAll(".review").forEach(f => {
+    const q = f.querySelector("blockquote"), b = f.querySelector(".rv-read");
+    if(!q || !b || f.classList.contains("open")) return;
+    b.hidden = q.scrollHeight <= q.clientHeight + 2;
+  });
+  check(); setTimeout(check, 400);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(check);
+  addEventListener("resize", check, { passive: true });
+  sec.addEventListener("click", e => {
+    const b = e.target.closest(".rv-read"); if(!b) return;
+    const f = b.closest(".review"), o = f.classList.toggle("open");
+    g.classList.toggle("has-open", !!sec.querySelector(".review.open"));
+    b.textContent = o ? (LANG === "it" ? "Chiudi" : "Show less") : (LANG === "it" ? "Leggi tutto" : "Read more");
+    if(!o && f.getBoundingClientRect().top < 0) f.scrollIntoView({ block: "start", behavior: "smooth" });
+  });
+  if(g && dots.length) g.addEventListener("scroll", () => {
+    const cards = [...g.children], mid = g.scrollLeft + g.clientWidth / 2;
+    let k = 0, best = 1e9;
+    cards.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if(d < best){ best = d; k = i; } });
+    dots.forEach((d, i) => d.classList.toggle("on", i === k));
+  }, { passive: true });
 }
 function pageServices(){
   const rows = SERVICES.map((s, k) => `
@@ -2253,13 +2292,13 @@ function render(keepScroll){
     app.innerHTML = pageMusic(cat); initMusic(); initBounce(id); addBlossoms("none");
     document.title = `${cat.title} - ${DEFAULTS.name}`;
   } else if(cat){
-    app.innerHTML = pageCategory(cat); initCategory(cat); initBounce(id); addBlossoms(cat.slug === "couples" ? "couples" : "none");
+    app.innerHTML = pageCategory(cat); initCategory(cat); initBounce(id); initReviews(); addBlossoms(cat.slug === "couples" ? "couples" : "none");
     document.title = `${cat.title} - ${DEFAULTS.name}`;
   } else if(h === "about"){
     app.innerHTML = pageAbout(); addBlossoms("about"); fitAbout(); document.fonts && document.fonts.ready.then(fitAbout);
     document.title = `${L("about")} - ${DEFAULTS.name}`;
   } else if(h === "services"){
-    app.innerHTML = pageServices(); initServices(); initBounce(id); addBlossoms("services");
+    app.innerHTML = pageServices(); initServices(); initBounce(id); initReviews(); addBlossoms("services");
     document.title = `${L("services")} - ${DEFAULTS.name}`;
   } else if(h === "book"){
     app.innerHTML = pageBook(); initBook(); addBlossoms("none");
