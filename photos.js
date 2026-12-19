@@ -113,11 +113,23 @@ window.PHOTOS = [
 },
 {
 "cat": "couples",
+"name": "23a.jpg"
+},
+{
+"cat": "couples",
 "name": "24.jpg"
 },
 {
 "cat": "couples",
+"name": "24a.jpg"
+},
+{
+"cat": "couples",
 "name": "25.jpg"
+},
+{
+"cat": "couples",
+"name": "25a.jpg"
 },
 {
 "cat": "couples",
