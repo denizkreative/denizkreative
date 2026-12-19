@@ -234,6 +234,9 @@ ul{list-style:none}
 .home{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .top{position:relative;flex:1 1 auto;min-height:0;background:var(--black)}
 .hero-media{width:calc(var(--col)*6 + var(--g)*5.5 + var(--m));height:100%;object-fit:cover;cursor:pointer}
+.xm-box{position:absolute;top:0;left:0;height:100%;width:calc(var(--col)*6 + var(--g)*5.5 + var(--m));z-index:2;pointer-events:none}
+.xm-tag{position:absolute;right:16px;top:96px;background:#2a5e37;color:#fff;font-size:12px;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:7px 10px}
+@media (max-width:900px){ .xm-box{width:100%} .xm-tag{right:var(--m);top:84px;font-size:11px} }
 
 .hero-cap{position:absolute;left:var(--m);bottom:var(--m);z-index:3;display:flex;align-items:center;gap:8px;margin:0;pointer-events:none;
   font:400 11px/1.2 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.55)}
@@ -522,6 +525,7 @@ html[data-card]:not([data-card="tint"]) .project-card.card::after{opacity:0}
 .about-photo.empty{background:none}
 .about-photo picture{display:block;width:100%;height:100%}
 .about-photo img{width:100%;height:100%;object-fit:cover;display:block}
+
 .about-contact{position:absolute;left:calc(var(--m) + var(--col)*2 + var(--g)*2);bottom:var(--m);display:flex;gap:calc(var(--g)*1.5);align-items:baseline;font-size:var(--small);flex-wrap:wrap}
 .about-contact .sub-title{width:auto;opacity:.5}
 .about-cta{background:var(--black);color:var(--white);padding:11px 18px;border-radius:999px;font-size:12px;letter-spacing:.12em;margin-left:8px}
@@ -1405,6 +1409,7 @@ function pageHome(){
   return `<main class="home${noHero() ? " no-hero" : ""}">
     <div class="top">
       ${noHero() ? `<div class="hero-media hero-empty" id="hero"></div>` : media(heroOf(), "hero-media", `id="hero" fetchpriority="high"`)}
+      ${!noHero() && xmasOn() ? `<div class="xm-box"><span class="xm-tag">${LANG === "it" ? "Buon Natale" : "Merry Christmas"} ✦</span></div>` : ""}
       ${CAN_EDIT ? `<button class="ed-btn hero-change edit-only" id="heroChange">Change hero photo</button>` : ""}
       ${!noHero() && heroCaption() ? `<p class="hero-cap"><span class="dot"></span>${esc(heroCaption())}</p>` : ""}
       <div class="carousel" id="carousel">${CATS.map(c => cardHTML(c, true)).join("")}</div>
@@ -1572,6 +1577,11 @@ function aboutPhotoHTML(){
   if(!src) return `<div class="about-photo empty"></div>`;
   const wide = window.SITE && typeof window.SITE.aboutPhotoWide === "string" ? window.SITE.aboutPhotoWide.trim() : "";
   return `<figure class="about-photo"><picture>${wide ? `<source media="(min-width:901px)" srcset="${esc(wide)}">` : ""}<img src="${esc(src)}" alt="${LANG === "it" ? "Deniz, fotografa e videomaker" : "Deniz, photographer and videomaker"}" onload="this.closest('figure').classList.add('in')"></picture></figure>`;
+}
+function xmasOn(){
+  if(/[?&]xmas=1/.test(location.search)) return true;
+  const d = new Date(), m = d.getMonth();
+  return m === 11 || (m === 0 && d.getDate() <= 6);
 }
 function pageAbout(){
   const ig = `<a class="link" href="${esc(igUrl())}" target="_blank" rel="noopener noreferrer">${linkHTML("Instagram @" + igHandle())}</a>`;
