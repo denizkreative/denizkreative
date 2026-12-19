@@ -81,6 +81,8 @@ h2.sec{font-family:"DM Mono",monospace!important;font-style:normal!important;fon
 .price .eur{order:3;font-size:22px;text-transform:uppercase;text-align:right;white-space:nowrap}
 .price p{margin:0;font-size:13px}
 .choice{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 18px}
+.kinds span{background:var(--pink);color:var(--ink);font-size:13px;line-height:1;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px}
 .choice button{padding:9px 14px;border:1px solid rgba(251,243,234,.6);text-transform:uppercase;font-size:13px;letter-spacing:.04em;min-height:0}
 .choice button b{display:inline;font-size:13px;margin:0}
 .choice button span{display:none}
@@ -123,11 +125,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#e0301e
   </section>
 
   <h2 class="serif sec" style="font-size:22px;font-weight:400">Cosa puoi regalare</h2>
+  <div class="kinds"><span>Coppia</span><span>Famiglia</span><span>Ritratto</span></div>
   <div class="prices">
-    <div class="price"><b>Mini</b><span class="eur">€80</span><p>Un breve servizio per una persona o una coppia, perfetto come primo regalo.</p></div>
-    <div class="price"><b>Coppia</b><span class="eur">€120</span><p>Uno shooting divertente, romantico e cinematografico per due innamorati ♡</p></div>
-    <div class="price"><b>Famiglia</b><span class="eur">€200</span><p>Per genitori, bambini, nonni: un ricordo di tutta la famiglia insieme.</p></div>
-    <div class="price"><b>Eventi</b><span class="eur">Preventivo</span><p>Matrimoni, battesimi, cresime e altre occasioni speciali.</p></div>
+    <div class="price"><b>40 minuti</b><span class="eur">€40</span></div>
+    <div class="price"><b>1 ora</b><span class="eur">€60</span></div>
+    <div class="price"><b>90 minuti</b><span class="eur">€90</span></div>
+    <div class="price"><b>Eventi</b><span class="eur">Preventivo</span></div>
   </div>
 
   <div class="choice" role="group" aria-label="Cosa vuoi fare?">
@@ -142,9 +145,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#e0301e
     <label class="full"><span class="mono">Email</span><input name="Email" type="email" autocomplete="email"></label>
     <div class="full"><span class="mono" style="color:#555">Quale servizio vuoi regalare?</span>
       <div class="chips" style="margin-top:8px">
-        <label><input type="radio" name="Servizio" value="Mini · €80"><span>Mini · €80</span></label>
-        <label><input type="radio" name="Servizio" value="Coppia · €120" checked><span>Coppia · €120</span></label>
-        <label><input type="radio" name="Servizio" value="Famiglia · €200"><span>Famiglia · €200</span></label>
+        <label><input type="radio" name="Servizio" value="40 minuti · €40"><span>40 minuti · €40</span></label>
+        <label><input type="radio" name="Servizio" value="1 ora · €60" checked><span>1 ora · €60</span></label>
+        <label><input type="radio" name="Servizio" value="90 minuti · €90"><span>90 minuti · €90</span></label>
         <label><input type="radio" name="Servizio" value="Evento · preventivo"><span>Evento · preventivo</span></label>
         <label><input type="radio" name="Servizio" value="Lascio scegliere a chi lo riceve"><span>Decide chi lo riceve</span></label>
       </div>
@@ -162,12 +165,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-bottom-color:#e0301e
     <label><span class="mono">Telefono / WhatsApp</span><input name="Telefono" type="tel" required autocomplete="tel"></label>
     <label><span class="mono">Chi ti ha regalato il buono?</span><input name="Regalato da"></label>
     <label><span class="mono">Data che preferisci</span><input name="Data preferita" type="date"></label>
-    <div class="full"><span class="mono" style="color:#555">Che servizio vorresti?</span>
+    <div class="full"><span class="mono" style="color:#555">Quale buono hai ricevuto?</span>
       <div class="chips" style="margin-top:8px">
-        <label><input type="radio" name="Servizio" value="Coppia" checked><span>Coppia</span></label>
-        <label><input type="radio" name="Servizio" value="Famiglia"><span>Famiglia</span></label>
-        <label><input type="radio" name="Servizio" value="Ritratto"><span>Ritratto</span></label>
-        <label><input type="radio" name="Servizio" value="Non so ancora"><span>Non so ancora</span></label>
+        <label><input type="radio" name="Servizio" value="40 minuti"><span>40 minuti</span></label>
+        <label><input type="radio" name="Servizio" value="1 ora" checked><span>1 ora</span></label>
+        <label><input type="radio" name="Servizio" value="90 minuti"><span>90 minuti</span></label>
+        <label><input type="radio" name="Servizio" value="Non lo so"><span>Non lo so</span></label>
       </div>
     </div>
     <label class="full"><span class="mono">Messaggio (facoltativo)</span><textarea name="Messaggio" placeholder="Un luogo, un'idea, una domanda…"></textarea></label>
