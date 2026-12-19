@@ -1,6 +1,10 @@
 window.PHOTOS = [
 {
 "cat": "couples",
+"name": "00a.jpg"
+},
+{
+"cat": "couples",
 "name": "01.jpg"
 },
 {
@@ -130,6 +134,10 @@ window.PHOTOS = [
 {
 "cat": "couples",
 "name": "25a.jpg"
+},
+{
+"cat": "couples",
+"name": "25b.jpg"
 },
 {
 "cat": "couples",
